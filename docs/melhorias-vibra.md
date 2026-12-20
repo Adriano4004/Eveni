@@ -55,10 +55,10 @@ Critérios de aceitação:
 - [ ] Cada condição de bloqueio conhecida tem um teste que confirma a mensagem mostrada.
 - [ ] Nenhuma rota da API devolve erro sem `message` legível.
 
-#### VB-02 — Código QR de entrada por convidado
+#### VB-02 — Código QR de entrada por convidado *(feito: decisão 031)*
 - Cada convidado confirmado tem um **passe de entrada** com QR próprio, distinto do token de RSVP (o RSVP pode ser partilhado e alterado; o passe é só para a porta).
 - O passe abre-se no link de RSVP depois de confirmar «Vou» e pode ser enviado por WhatsApp (botão, como na decisão 018).
-- Acompanhantes: um passe para o convidado com o número de acompanhantes admitido, **ou** um passe por pessoa. `PERGUNTAR`.
+- Acompanhantes: **um passe para o grupo**, que admite o convidado e os acompanhantes confirmados (decisão 031).
 - Passes imprimíveis (PDF) para convidados sem telemóvel, imprensa e equipa.
 - O QR contém só um identificador aleatório, nunca nome, telemóvel ou e-mail.
 
@@ -66,7 +66,7 @@ Critérios de aceitação:
 - [ ] Mudar a resposta para «Não vou» invalida o passe.
 - [ ] O QR não permite deduzir dados pessoais nem o ID interno do convidado.
 
-#### VB-03 — Check-in à porta, também sem internet
+#### VB-03 — Check-in à porta, também sem internet *(feito: decisão 031)*
 O ponto mais forte da Vibra. Encaixa directamente no Eveni porque os convidados já existem.
 
 - **Ecrã de check-in** no telemóvel, com a câmara do browser; sem instalar aplicação (aplicação web progressiva com funcionamento offline).
