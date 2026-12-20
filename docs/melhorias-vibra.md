@@ -5,6 +5,34 @@
 
 ---
 
+## Estado e próximos passos (actualizado a 20/12/2026)
+
+**Feito:** `VB-02` código QR por convidado e `VB-03` check-in à porta sem internet (decisão 031).
+
+**Antes de retomar:** resolver o problema do Railway (deploy). Depois, testar num telemóvel verdadeiro a reabertura da página do porteiro já sem internet (não foi possível testar automaticamente).
+
+**Próximos passos, por ordem:**
+
+| # | Item | O que falta | Depende de |
+|---|---|---|---|
+| 1 | `VB-01` | Nenhuma acção falha em silêncio: rever bloqueios e mensagens | — |
+| 2 | `VB-03b` | Secção «Presenças» nos relatórios PDF; PDF com os códigos QR para imprimir (convidados sem telemóvel, imprensa, equipa) | — |
+| 3 | `VB-04` | Página pública de cada evento (partilhável no WhatsApp) | — |
+| 4 | `VB-05` | Inscrições e bilhetes gratuitos (conferências, fóruns, congressos), reutilizando os passes e o check-in | `DECISÃO-04` |
+| 5 | `VB-07` | Receitas no orçamento e resultado do evento | — |
+| 6 | `VB-06` | Bilhetes pagos (Multicaixa Express e referência) | `DECISÃO-01`, `DECISÃO-03` |
+| 7 | `VB-08`, `VB-09` | Códigos promocionais; transferir um bilhete | `VB-06` |
+| 8 | `VB-10`, `VB-11` | Lembretes por WhatsApp e e-mail; modo networking | Opcional |
+
+**Decisões que o Adriano ainda tem de tomar:**
+- `DECISÃO-01` — agregador de pagamentos (Multicaixa Express e referência; PayPay sim ou não).
+- `DECISÃO-03` — preço da bilhética (comissão por bilhete, só planos pagos, ou ambos).
+- `DECISÃO-04` — em que planos entram o check-in, a página do evento e as inscrições.
+- Já decidido (decisão 031): o dinheiro dos bilhetes vai directo ao organizador (`DECISÃO-02`, opção a).
+- Anti-fraude dos bilhetes pagos: decidido o QR assinado; o QR que muda a cada 30 s ficou de fora, e pode ser reavaliado para festivais.
+
+---
+
 ## 0. Instruções para o Claude Code
 
 1. **Este documento não substitui o `CLAUDE.md`.** Todas as regras do `CLAUDE.md` continuam em vigor: língua, Kwanza, datas `dd/mm/aaaa`, segurança, Lei 22/11, fluxo de PR e a secção «O que tens de fazer à mão».
@@ -180,7 +208,7 @@ Critérios de aceitação:
 ## 5. Decisões em aberto (do Adriano)
 
 - **DECISÃO-01 — Agregador de pagamentos** para Multicaixa Express e referência (e se o PayPay entra).
-- **DECISÃO-02 — Quem recebe o dinheiro dos bilhetes.**
+- **DECISÃO-02 — Quem recebe o dinheiro dos bilhetes.** *Decidido a 20/12/2026: opção (a).*
   - (a) O agregador paga directamente ao organizador; o Eveni cobra a sua taxa à parte. **Recomendado.**
   - (b) O Eveni recebe e depois transfere (como a Vibra). Implica obrigações de intermediário de pagamentos: assunto jurídico, fora do código.
 - **DECISÃO-03 — Preço da bilhética.** Comissão por bilhete (referência de mercado: 5% pagos pelo comprador, sem mensalidade), só nos planos pagos, ou ambos.
