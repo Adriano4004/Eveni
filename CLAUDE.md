@@ -204,6 +204,8 @@ PDF do projecto com orçamento; modelos "para cliente", "interno", "cronograma";
 
 **Fase 8 — T03, depois T04, depois T02** (o T02 após decisão sobre o Laço Perfeito).
 
+**Melhorias a partir da análise à Vibra (20/12/2026):** check-in por QR sem internet, página de cada evento, inscrições e bilhética ligada ao orçamento. Ler `docs/melhorias-vibra.md` antes de trabalhar nestas áreas.
+
 **Mais tarde:** notificações WhatsApp (Twilio ou Meta Cloud API), pagamentos (Multicaixa Express/EMIS prioritário; cartões internacionais em segundo plano), landing page pública, eventos extra.
 
 ---
