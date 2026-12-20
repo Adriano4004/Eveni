@@ -139,6 +139,9 @@ describe('regresso ao Singular', () => {
     const id = (await c.post('/api/pagamentos', { plano: 'empresarial', periodo: 'monthly' }, ana)).json().emAberto.id;
     const pdf = `data:application/pdf;base64,${Buffer.from('%PDF-1.4').toString('base64')}`;
     expect((await c.post(`/api/pagamentos/${id}/comprovativo`, { ficheiro: pdf }, ana)).statusCode).toBe(200);
+    // O fim do plano é uma data fixa: o comprovativo tem de ter sido enviado antes do fim da tolerância, seja qual
+    // for o dia em que o teste corre (com a data real, o teste passou a falhar a partir de 08/12/2026).
+    await base.pool.query('update payments set proof_uploaded_at = $1', [fim]);
     emails.length = 0;
 
     expect(await verificar(new Date(fim.getTime() + 20 * DIA))).toEqual({ avisosAntes: 0, avisosFim: 0, descidas: 0 });
