@@ -15,6 +15,7 @@ import { registarRotasContas } from './contas/rotas.js';
 import { registarRotasConvidados } from './convidados/rotas.js';
 import { registarRotasMesas } from './convidados/mesas.js';
 import { registarRotasRsvp } from './convidados/rsvp.js';
+import { registarRotasPorta } from './porta/rotas.js';
 import { criarEnvioDeEmail, type EnviarEmail } from './email/index.js';
 import type { BaseDeDados } from './db/index.js';
 import { ErroHttp } from './erros.js';
@@ -115,6 +116,7 @@ export async function criarApp({ config, base, pastaWeb, enviarEmail = criarEnvi
   registarRotasEquipa(app, config, base, enviarEmail, guardas);
   registarRotasConvidados(app, config, base, guardas);
   registarRotasRsvp(app, config, base);
+  registarRotasPorta(app, config, base, guardas);
   registarRotasMesas(app, base, guardas);
   registarRotasOrcamento(app, base, guardas);
   registarRotasFornecedores(app, base, guardas);

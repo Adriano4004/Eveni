@@ -35,3 +35,4 @@ Uma decisão alterada não se apaga: escreve-se uma nova que a substitui e marca
 | 028 | [Página pública](028-pagina-publica.md) | Em vigor |
 | 029 | [Pagamentos por transferência bancária](029-pagamentos-transferencia.md) | Em vigor |
 | 030 | [Fim do período pago](030-fim-do-plano.md) | Em vigor |
+| 031 | [Passes de entrada com código QR e check-in à porta](031-passes-check-in.md) | Em vigor |

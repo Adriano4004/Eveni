@@ -8,6 +8,7 @@ import type { EnviarEmail } from '../email/index.js';
 import { emailContaEliminada } from '../email/modelos.js';
 import { ErroHttp, validar } from '../erros.js';
 import { listarConvidados, listarMesas } from '../convidados/rotas.js';
+import { exportarPorta } from '../porta/rotas.js';
 import { listarFornecedores } from '../fornecedores/rotas.js';
 import type { Fornecedor } from '../../shared/fornecedores.js';
 import { lerProjecto } from '../projectos/rotas.js';
@@ -44,6 +45,8 @@ export const TABELAS_PESSOAIS = {
   project_members: 'exportada (acessos da pessoa a projectos de outros espaços: projecto, espaço, papel, desde); apagada com o projecto ou com a conta (cascata)',
   guests: 'exportada com o projecto (espaços de que a pessoa é dona); apagada com o projecto (cascata)',
   event_tables: 'exportada com o projecto (mesas); apagada com o projecto (cascata)',
+  door_links: 'exportada com o projecto (sem token nem código); apagada com o projecto (cascata)',
+  checkins: 'exportada com o projecto (entradas à porta); apagada com o convidado ou o projecto (cascata)',
   suppliers: 'exportada (fornecedores dos espaços de que a pessoa é dona); apagada com o espaço (cascata)',
   workspace_brands: 'exportada (cor, rodapé e logótipo dos espaços de que a pessoa é dona); apagada com o espaço (cascata)',
   payments: 'exportada (pagamentos dos espaços de que a pessoa é dona, com o comprovativo); apagada com o espaço (cascata)',
@@ -68,7 +71,7 @@ export interface Exportacao {
   sessoes: { criadaEm: string; ultimaUtilizacao: string; expiraEm: string; ip: string | null; navegador: string | null }[];
   historicoDeAcessos: { accao: string; data: string; ip: string | null; detalhes: Record<string, unknown> }[];
   // Projectos dos espaços de que a pessoa é dona, com tarefas, orçamento e convidados.
-  projectos: (Projecto & { convidados: Convidado[]; mesas: Mesa[] })[];
+  projectos: (Projecto & { convidados: Convidado[]; mesas: Mesa[]; porta: Awaited<ReturnType<typeof exportarPorta>> })[];
   // Projectos de outros espaços a que a pessoa tem acesso (como editora ou leitora).
   acessosAProjectos: { projectoId: string; projecto: string; espaco: string; papel: string; desde: string }[];
   // Fornecedores dos espaços de que a pessoa é dona.
@@ -154,7 +157,7 @@ export async function exportarDados(pool: pg.Pool, utilizadorId: string): Promis
   const projectos: Exportacao['projectos'] = [];
   for (const { id } of idsProjectos) {
     const projecto = await lerProjecto(pool, id, utilizadorId);
-    if (projecto) projectos.push({ ...projecto, convidados: await listarConvidados(pool, id), mesas: await listarMesas(pool, id) });
+    if (projecto) projectos.push({ ...projecto, convidados: await listarConvidados(pool, id), mesas: await listarMesas(pool, id), porta: await exportarPorta(pool, id) });
   }
   const fornecedores: Fornecedor[] = [];
   for (const w of espacos.filter((e) => e.role === 'owner')) fornecedores.push(...(await listarFornecedores(pool, w.id)));

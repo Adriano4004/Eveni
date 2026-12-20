@@ -93,6 +93,13 @@ export const LIMITES = {
   // Página pública de RSVP, por IP. Largo: num casamento, muitos convidados da mesma operadora móvel podem
   // responder ao mesmo tempo pelo mesmo IP. Adivinhar ligações não serve de nada (são assinadas).
   rsvpPorIp: { max: 300, janela: 15 * 60 },
+  // Ecrã do porteiro, por IP (decisão 031). Cada telemóvel sincroniza de 10 em 10 s e vários porteiros podem
+  // estar na mesma rede: largo.
+  portaPorIp: { max: 1500, janela: 15 * 60 },
+  // Códigos errados por ligação de porteiro: 1 em 1 000 000 de cada vez, 10 por hora.
+  codigosPortaErrados: { max: 10, janela: 60 * 60 },
+  // Criar e desligar ligações de porteiro, novos códigos QR, por conta.
+  alterarPorta: { max: 100, janela: 60 * 60 },
 } as const;
 
 // Regista a tentativa e recusa com 429 quando passa do limite.

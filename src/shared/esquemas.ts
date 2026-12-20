@@ -392,3 +392,30 @@ export const comprovativo = z.object({
 export const recusarPagamento = z.object({
   motivo: textoDeUmaLinha(500, { obrigatorio: m.motivoObrigatorio, longo: m.motivoLongo, invalido: m.motivoInvalido }),
 });
+
+// Passes e check-in à porta (decisão 031).
+export const criarLigacaoPorta = z.object({
+  nome: textoDeUmaLinha(60, { obrigatorio: m.nomePorteiroObrigatorio, longo: m.nomePorteiroLongo, invalido: m.nomeInvalido }),
+});
+
+export const acessoPorta = z.object({
+  token: z.string().min(1).max(100),
+  codigo: z.string({ error: m.codigoPortaInvalido }).trim().regex(/^\d{6}$/, m.codigoPortaInvalido),
+});
+
+export const MAX_ENTRADAS_POR_ENVIO = 200;
+
+export const sincronizarPorta = acessoPorta.extend({
+  dispositivo: z.string().trim().min(1).max(64),
+  entradas: z
+    .array(
+      z.object({
+        id: z.uuid(),
+        chave: z.string().regex(/^[0-9a-f]{32}$/),
+        pessoas: z.number().int().min(1).max(MAX_ACOMPANHANTES + 1),
+        quando: z.iso.datetime({ offset: true }),
+        offline: z.boolean(),
+      }),
+    )
+    .max(MAX_ENTRADAS_POR_ENVIO),
+});

@@ -2313,3 +2313,148 @@ h1 {
     padding: 40px 32px 48px;
   }
 }
+
+/* Passe de entrada na página de RSVP (decisão 031) */
+.passe {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: #ffffff;
+  text-align: center;
+}
+.passe h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+.passe__qr {
+  display: block;
+  width: min(260px, 100%);
+  height: auto;
+  margin: 8px auto 12px;
+  image-rendering: pixelated;
+}
+
+/* Check-in à porta (decisão 031) */
+.porta__contador {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 12px 0 4px;
+}
+.porta__rede {
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: var(--raio);
+}
+.porta__rede--online {
+  background: #ecfdf3;
+  color: #05603a;
+}
+.porta__rede--offline {
+  background: #fffaeb;
+  color: #93370d;
+}
+.porta__ler {
+  width: 100%;
+  min-height: 64px;
+  font-size: 1.15rem;
+  margin: 12px 0;
+}
+.porta__camera video {
+  width: 100%;
+  max-height: 60vh;
+  border-radius: var(--raio);
+  background: #000000;
+  object-fit: cover;
+}
+.porta__resultado {
+  margin: 12px 0;
+  padding: 16px;
+  border-radius: var(--raio);
+  border: 2px solid;
+}
+.porta__resultado h2 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+}
+.porta__resultado--valido {
+  background: #ecfdf3;
+  border-color: #12b76a;
+}
+.porta__resultado--alerta {
+  background: #fffaeb;
+  border-color: #f79009;
+}
+.porta__resultado--erro {
+  background: var(--cor-erro-fundo);
+  border-color: var(--cor-erro);
+}
+.porta__nome {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+.porta__lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.porta__pessoa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.porta__pessoa span {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+.porta__criada {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+}
+.porta__codigo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.porta__url {
+  word-break: break-all;
+  font-size: 0.85rem;
+}
+.lista-simples {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+.lista-simples li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+.lista-simples__linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.etiqueta--porta-activa {
+  background: #ecfdf3;
+  color: #05603a;
+}
+.etiqueta--porta-expirada,
+.etiqueta--porta-revogada {
+  background: #f4f4f5;
+  color: var(--cor-texto-suave);
+}

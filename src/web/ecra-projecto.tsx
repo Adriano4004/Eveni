@@ -174,6 +174,9 @@ export function EcraProjecto({ id, utilizadorId }: { id: string; utilizadorId: s
           <button className="botao botao--secundario" type="button" onClick={() => navegar(`/projectos/${encodeURIComponent(id)}/mesas`)}>
             {p.verMesas}
           </button>
+          <button className="botao botao--secundario" type="button" onClick={() => navegar(`/projectos/${encodeURIComponent(id)}/porta`)}>
+            {p.verPorta}
+          </button>
         </div>
       </section>
 

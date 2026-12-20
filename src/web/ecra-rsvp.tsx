@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import type { InfoRsvp } from '../shared/convidados.js';
+import type { PasseDoConvidado } from '../shared/porta.js';
 import { formatarData } from '../shared/datas.js';
 import { mensagens } from '../shared/mensagens.js';
 import { api, mensagemDeErro } from './api.js';
@@ -66,6 +67,7 @@ export function EcraRsvp({ token }: { token: string }) {
       {!info.aberto ? (
         <>
           <Resposta info={info} />
+          {info.passe && <Passe passe={info.passe} />}
           <p className="aviso">{q.fechado}</p>
         </>
       ) : aEditar ? (
@@ -80,6 +82,7 @@ export function EcraRsvp({ token }: { token: string }) {
       ) : (
         <>
           <Resposta info={info} />
+          {info.passe && <Passe passe={info.passe} />}
           <p className="campo__ajuda">{q.podeMudar(data)}</p>
           <button className="botao botao--secundario" type="button" onClick={() => setAEditar(true)}>
             {q.mudar}
@@ -88,6 +91,18 @@ export function EcraRsvp({ token }: { token: string }) {
       )}
       <LigacoesLegais />
     </main>
+  );
+}
+
+// Código QR de entrada (decisão 031). Grande e com fundo branco: lê-se melhor à noite e com o ecrã com pouco brilho.
+function Passe({ passe }: { passe: PasseDoConvidado }) {
+  return (
+    <section className="passe" aria-labelledby="titulo-passe">
+      <h2 id="titulo-passe">{q.passeTitulo}</h2>
+      <img className="passe__qr" src={passe.qr} alt={q.passeImagem} width={260} height={260} />
+      <p>{q.passeTexto(passe.admite)}</p>
+      <p className="campo__ajuda">{q.passeGuardar}</p>
+    </section>
   );
 }
 

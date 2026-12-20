@@ -374,12 +374,17 @@ export const guests = pgTable(
     rsvpKey: uuid('rsvp_key').notNull().defaultRandom(),
     // Mesa (do mesmo projecto: garantido pela chave estrangeira composta). Apagar a mesa só tira o convidado dela.
     tableId: uuid('table_id'),
+    // Chave do passe de entrada (decisão 031). O código QR leva esta chave e o projecto, assinados com Ed25519
+    // pelo servidor (ver porta/passes.ts). Troca quando o convidado deixa de ir ou o organizador pede um código
+    // novo: o código antigo deixa de valer à porta.
+    passKey: uuid('pass_key').notNull().defaultRandom(),
     createdAt: criadoEm(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     index('guests_projecto').on(t.projectId, t.name),
     uniqueIndex('guests_chave_rsvp').on(t.rsvpKey),
+    uniqueIndex('guests_chave_passe').on(t.passKey),
     index('guests_mesa').on(t.tableId),
     foreignKey({ name: 'guests_mesa_do_projecto', columns: [t.projectId, t.tableId], foreignColumns: [eventTables.projectId, eventTables.id] }).onDelete('set null'),
     uniqueIndex('guests_telemovel_unico').on(t.projectId, t.phone).where(sql`${t.phone} is not null`),
@@ -506,5 +511,61 @@ export const planNotices = pgTable(
   (t) => [
     primaryKey({ columns: [t.workspaceId, t.planEndsAt, t.kind] }),
     check('plan_notices_tipo_valido', sql`${t.kind} in ('antes', 'fim')`),
+  ],
+);
+
+// Ligações de porteiro (decisão 031): dão acesso só ao check-in de um projecto, sem conta.
+// Guarda-se o hash do token da ligação (SHA-256) e o do código de 6 algarismos (HMAC com chave do servidor),
+// nunca os valores. Valem até expires_at ou até serem revogadas.
+export const doorLinks = pgTable(
+  'door_links',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    projectId: uuid('project_id')
+      .notNull()
+      .references(() => projects.id, { onDelete: 'cascade' }),
+    label: text('label').notNull(),
+    tokenHash: text('token_hash').notNull(),
+    codeHash: text('code_hash').notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    createdBy: uuid('created_by').references(() => users.id, { onDelete: 'set null' }),
+    createdAt: criadoEm(),
+  },
+  (t) => [
+    uniqueIndex('door_links_token').on(t.tokenHash),
+    index('door_links_projecto').on(t.projectId),
+    check('door_links_nome_curto', sql`char_length(${t.label}) between 1 and 60`),
+  ],
+);
+
+// Entradas registadas à porta (decisão 031). O id é gerado no telemóvel do porteiro: reenviar a mesma entrada
+// (ex.: rede que cai a meio) não a duplica. Uma entrada que excede o que o passe admite fica guardada como
+// conflito, para o organizador ver, e não conta.
+export const checkins = pgTable(
+  'checkins',
+  {
+    id: uuid('id').primaryKey(),
+    projectId: uuid('project_id')
+      .notNull()
+      .references(() => projects.id, { onDelete: 'cascade' }),
+    guestId: uuid('guest_id')
+      .notNull()
+      .references(() => guests.id, { onDelete: 'cascade' }),
+    // A chave do passe lida: se o passe mudar depois, as entradas antigas deixam de contar para o novo.
+    passKey: uuid('pass_key').notNull(),
+    people: integer('people').notNull(),
+    doorLinkId: uuid('door_link_id').references(() => doorLinks.id, { onDelete: 'set null' }),
+    device: text('device').notNull(),
+    scannedAt: timestamp('scanned_at', { withTimezone: true }).notNull(),
+    receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
+    offline: boolean('offline').notNull().default(false),
+    conflict: boolean('conflict').notNull().default(false),
+  },
+  (t) => [
+    index('checkins_convidado').on(t.guestId, t.passKey),
+    index('checkins_projecto').on(t.projectId, t.scannedAt),
+    check('checkins_pessoas_validas', sql`${t.people} between 1 and 11`),
+    check('checkins_dispositivo_curto', sql`char_length(${t.device}) between 1 and 64`),
   ],
 );

@@ -40,7 +40,10 @@ export type AccaoAuditada =
   | 'pagamento.comprovativo'
   | 'pagamento.cancelado'
   | 'pagamento.confirmado'
-  | 'pagamento.recusado';
+  | 'pagamento.recusado'
+  | 'porta.ligacao_criada'
+  | 'porta.ligacao_desligada'
+  | 'porta.passe_novo';
 
 export async function auditar(
   pool: pg.Pool | pg.PoolClient,

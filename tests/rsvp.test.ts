@@ -140,6 +140,7 @@ describe('página pública de RSVP', () => {
       resposta: 'pending',
       acompanhantesConfirmados: 0,
       aberto: true,
+      passe: null,
     });
     for (const alheio of ['Prima Lú', 'Ana Domingos', 'ana@exemplo.ao', '923456789', tio.id, projecto]) expect(r.body).not.toContain(alheio);
   });

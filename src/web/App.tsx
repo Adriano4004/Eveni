@@ -13,6 +13,8 @@ import { EcraPlano } from './ecra-plano.js';
 import { EcraMesas } from './ecra-mesas.js';
 import { EcraOrcamento } from './ecra-orcamento.js';
 import { EcraRsvp } from './ecra-rsvp.js';
+import { EcraPorta } from './ecra-porta.js';
+import { EcraPortaOrganizador } from './ecra-porta-organizador.js';
 import { EcraDoisFactores } from './ecras-dois-factores.js';
 import { EcraConvite, EcraEquipa } from './ecras-equipa.js';
 import { EcraProjecto } from './ecra-projecto.js';
@@ -48,6 +50,7 @@ const tokenConfirmacao = lerToken('/confirmar-email');
 const tokenRedefinir = lerToken('/redefinir-palavra-passe');
 const tokenConvite = lerToken('/convite');
 const tokenRsvp = lerToken('/rsvp');
+const tokenPorta = lerToken('/porta');
 
 // O convite fica guardado neste separador enquanto a pessoa entra ou cria conta, para voltar a ele.
 function conviteGuardado(): string {
@@ -60,7 +63,7 @@ function conviteGuardado(): string {
 
 // Ecrãs só para quem não tem sessão, e ecrãs acessíveis com ou sem sessão.
 const SO_ANONIMO = new Set(['/entrar', '/registo', '/recuperar']);
-const QUALQUER = new Set(['/confirmar-email', '/redefinir-palavra-passe', '/convite', '/rsvp', '/privacidade', '/termos']);
+const QUALQUER = new Set(['/confirmar-email', '/redefinir-palavra-passe', '/convite', '/rsvp', '/porta', '/privacidade', '/termos']);
 
 type Estado = { tipo: 'a-carregar' } | { tipo: 'anonimo' } | { tipo: 'com-sessao'; eu: Eu };
 
@@ -94,6 +97,7 @@ export function App() {
 
   // A página de RSVP é do convidado: não depende de ter (ou não) conta no Eveni.
   if (caminho === '/rsvp') return <EcraRsvp token={tokenRsvp} />;
+  if (caminho === '/porta') return <EcraPorta token={tokenPorta} />;
   // Os termos e a política de privacidade lêem-se sem sessão (antes de criar conta, ou a partir do RSVP).
   if (caminho === '/privacidade') return <EcraLegal tipo="privacidade" />;
   if (caminho === '/termos') return <EcraLegal tipo="termos" />;
@@ -149,6 +153,8 @@ export function App() {
     if (caminho === '/projectos/novo') return <EcraNovoProjecto />;
     const orcamento = /^\/projectos\/([^/]+)\/orcamento$/.exec(caminho)?.[1];
     if (orcamento) return <EcraOrcamento key={orcamento} id={decodeURIComponent(orcamento)} />;
+    const porta = /^\/projectos\/([^/]+)\/porta$/.exec(caminho)?.[1];
+    if (porta) return <EcraPortaOrganizador key={porta} id={decodeURIComponent(porta)} />;
     const mesas = /^\/projectos\/([^/]+)\/mesas$/.exec(caminho)?.[1];
     if (mesas) return <EcraMesas key={mesas} id={decodeURIComponent(mesas)} />;
     const convidados = /^\/projectos\/([^/]+)\/convidados$/.exec(caminho)?.[1];

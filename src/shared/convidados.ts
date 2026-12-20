@@ -1,3 +1,4 @@
+import type { PasseDoConvidado } from './porta.js';
 // Convidados de um projecto (decisão 018): tipos da API, telemóveis e leitura de listas coladas do Excel.
 // Partilhado entre o servidor e os ecrãs.
 
@@ -203,6 +204,8 @@ export interface InfoRsvp {
   acompanhantesConfirmados: number;
   // Pode responder ou mudar a resposta até ao dia do evento (inclusive), se o projecto estiver activo.
   aberto: boolean;
+  // Código QR de entrada (decisão 031): só quando a resposta é "Vou" e o projecto está activo.
+  passe: PasseDoConvidado | null;
 }
 
 // Texto da mensagem de WhatsApp com a ligação de RSVP.

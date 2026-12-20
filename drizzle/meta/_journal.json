@@ -134,6 +134,13 @@
       "when": 1793036327078,
       "tag": "0018_avisos_fim_plano",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797787498300,
+      "tag": "0019_passes_porta",
+      "breakpoints": true
     }
   ]
 }

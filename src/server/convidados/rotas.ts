@@ -214,6 +214,8 @@ export function registarRotasConvidados(app: FastifyInstance, config: Config, ba
       const { rows } = await cliente.query<Linha>(
         `update guests set name = $2, phone = $3, email = $4, plus_ones_allowed = $5, response = $6, plus_ones_confirmed = $7,
                 responded_at = case when $6 = 'pending' then null when $6 = response then responded_at else clock_timestamp() end,
+                -- Quem deixa de ir perde o passe de entrada (decisão 031).
+                pass_key = case when response = 'yes' and $6 <> 'yes' then gen_random_uuid() else pass_key end,
                 updated_at = clock_timestamp()
           where id = $1
           returning ${COLUNAS}`,
